@@ -1,0 +1,28 @@
+#!/bin/zsh
+set -e
+
+APP_DIR="/Users/USERNAME/.telegramNews"
+LABEL="com.telegramnews.interactive"
+DOMAIN="gui/$(id -u)"
+
+if pgrep -f "$APP_DIR/news_bot.py --listen" >/dev/null; then
+  echo "Telegram News Bot is already running."
+  echo "In Telegram, send /telegramnewsstart to this bot to see commands."
+  exit 0
+fi
+
+if ! launchctl print "$DOMAIN/$LABEL" >/dev/null 2>&1; then
+  launchctl bootstrap "$DOMAIN" "$APP_DIR/$LABEL.plist" >/dev/null 2>&1 || true
+fi
+
+launchctl kickstart -k "$DOMAIN/$LABEL"
+sleep 1
+
+if pgrep -f "$APP_DIR/news_bot.py --listen" >/dev/null; then
+  echo "Telegram News Bot is running."
+  echo "In Telegram, send /telegramnewsstart to this bot to see commands."
+  exit 0
+fi
+
+echo "Telegram News Bot did not start. Check $APP_DIR/interactive_bot.log"
+exit 1
