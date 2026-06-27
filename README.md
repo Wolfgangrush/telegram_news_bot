@@ -1,3 +1,17 @@
+<div align="center">
+  <img src="docs/banner.png" width="820"/>
+  <br/><br/>
+  <strong>Curated legal and current-affairs news digests, delivered to Telegram for Indian lawyers.</strong>
+  <br/>
+  Visit the live site: <a href="https://wolfgangrush.github.io">wolfgangrush.github.io</a>
+  <br/><br/>
+
+  [![MIT License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+  [![Telegram](https://img.shields.io/badge/Telegram-bot-26A5E4?logo=telegram)](https://t.me)
+  [![Python](https://img.shields.io/badge/python-3.10+-3776AB?logo=python)](https://python.org)
+</div>
+
+
 # Telegram News Bot
 
 An automated Telegram bot that generates and delivers curated legal and current-affairs news digests tailored for Indian lawyers. It fetches news from multiple sources, deduplicates stories, enriches legal articles with judgment/order links, and uses an LLM to produce concise, lawyer-focused summaries — delivered straight to your Telegram chat.
