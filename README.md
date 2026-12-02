@@ -445,7 +445,8 @@ telegram_news_bot/
 ├── run_interactive_bot.sh             # Shell wrapper for interactive bot
 ├── telegramnewsstart                  # Quick-start script (macOS launchd)
 ├── com.telegramnews.digest.plist      # macOS launchd: scheduled digests
-└── com.telegramnews.interactive.plist # macOS launchd: interactive bot
+├── com.telegramnews.interactive.plist # macOS launchd: interactive bot
+└── tests/                             # Automated pytest test suite
 ```
 
 ---

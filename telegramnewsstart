@@ -1,8 +1,9 @@
 #!/bin/zsh
 set -e
 
-APP_DIR="/Users/USERNAME/.telegramNews"
+APP_DIR="$(cd "$(dirname "$0")" && pwd)"
 LABEL="com.telegramnews.interactive"
+PLIST_PATH="$HOME/Library/LaunchAgents/$LABEL.plist"
 DOMAIN="gui/$(id -u)"
 
 if pgrep -f "$APP_DIR/news_bot.py --listen" >/dev/null; then
@@ -12,7 +13,11 @@ if pgrep -f "$APP_DIR/news_bot.py --listen" >/dev/null; then
 fi
 
 if ! launchctl print "$DOMAIN/$LABEL" >/dev/null 2>&1; then
-  launchctl bootstrap "$DOMAIN" "$APP_DIR/$LABEL.plist" >/dev/null 2>&1 || true
+  if [[ ! -f "$PLIST_PATH" ]]; then
+    echo "LaunchAgent plist not found at $PLIST_PATH. Copy $APP_DIR/$LABEL.plist to ~/Library/LaunchAgents/ first."
+    exit 1
+  fi
+  launchctl bootstrap "$DOMAIN" "$PLIST_PATH"
 fi
 
 launchctl kickstart -k "$DOMAIN/$LABEL"
