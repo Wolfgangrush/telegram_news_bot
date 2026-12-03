@@ -107,7 +107,7 @@ def test_find_judgment_or_order_link_ignores_nav_and_article_slugs(monkeypatch):
               <p>In an <a href="https://www.livelaw.in/top-stories/earlier-order-555">earlier order</a>,
               the bench had reserved verdict.</p>
               <p>Read the <a href="https://www.livelaw.in/pdf_upload/mirror-order.pdf">Download Order</a>
-              or the <a href="https://main.sci.gov.in/supremecourt/2026/sc-bail-order.pdf">Official SC Order PDF</a>.</p>
+              or the <a href="https://main.sci.gov.in/supremecourt/2026/sc-bail-order.pdf">Official Supreme Court Order PDF</a>.</p>
             </div>
           </article>
         </main>
@@ -184,7 +184,7 @@ def test_build_digest_messages_isolates_failing_sections(monkeypatch):
     monkeypatch.setattr(news_bot, "load_seen_history", lambda: set())
     monkeypatch.setattr(news_bot, "fetch_lokmat_live_updates", Mock(side_effect=RuntimeError("Lokmat down")))
     monkeypatch.setattr(news_bot, "fetch_abp_marathi_news", lambda limit: [])
-    monkeypatch.setattr(news_bot, "fetch_article_candidates", lambda q, l, **kw: [])
+    monkeypatch.setattr(news_bot, "fetch_article_candidates", lambda q, limit, **kw: [])
 
     logged = []
     monkeypatch.setattr(news_bot, "log_event", logged.append)
@@ -297,7 +297,7 @@ def test_cross_run_fuzzy_dedup_pruning_and_post_delivery_save(tmp_path, monkeypa
 
     seen_run1 = news_bot.load_seen_history()
     first = news_bot.dedupe_against_seen(
-        [{"title": "Supreme Court grants bail to Nagpur petitioner in fraud case", "link": "https://a.com/1", "source": "A"}],
+        [{"title": "Supreme Court grants bail to Pune petitioner in fraud case", "link": "https://a.com/1", "source": "A"}],
         seen_run1,
     )
     assert len(first) == 1
@@ -308,7 +308,7 @@ def test_cross_run_fuzzy_dedup_pruning_and_post_delivery_save(tmp_path, monkeypa
 
     seen_run2 = news_bot.load_seen_history()
     paraphrased = news_bot.dedupe_against_seen(
-        [{"title": "Nagpur petitioner in fraud case gets bail from Supreme Court", "link": "https://b.com/2", "source": "B"}],
+        [{"title": "Pune petitioner in fraud case gets bail from Supreme Court", "link": "https://b.com/2", "source": "B"}],
         seen_run2,
     )
     assert paraphrased == []
@@ -328,9 +328,9 @@ def test_source_fallback_filters_non_article_links_and_caps_fetches(monkeypatch)
     links_html = [
         '<a href="https://www.lokmat.com/maharashtra/">Self</a>',
         '<a href="https://www.lokmat.com/videos/clip-1/">Video</a>',
-        '<a href="https://www.lokmat.com/tag/nagpur/">Tag</a>',
+        '<a href="https://www.lokmat.com/tag/pune/">Tag</a>',
     ] + [
-        f'<a href="https://www.lokmat.com/maharashtra/nagpur-news-story-{i}/">Story {i}</a>'
+        f'<a href="https://www.lokmat.com/maharashtra/pune-news-story-{i}/">Story {i}</a>'
         for i in range(10)
     ]
     category_html = f"<html><body>{''.join(links_html)}</body></html>"
